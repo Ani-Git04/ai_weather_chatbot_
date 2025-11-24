@@ -1,0 +1,26 @@
+runtime: python311
+
+service: backend
+
+env_variables:
+  PORT: 8000
+  ENVIRONMENT: production
+  HOST: 0.0.0.0
+
+# Note: Add your API keys via gcloud secrets or environment variables
+# Use: gcloud app deploy --set-env-vars KEY=value
+
+automatic_scaling:
+  min_instances: 1
+  max_instances: 10
+  target_cpu_utilization: 0.6
+
+resources:
+  cpu: 1
+  memory_gb: 2
+  disk_size_gb: 10
+
+handlers:
+- url: /.*
+  script: auto
+

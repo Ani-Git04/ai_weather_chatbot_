@@ -1,0 +1,44 @@
+{
+  "name": "ai-weather-chatbot",
+  "version": "1.0.0",
+  "description": "AI-powered weather chatbot with Japanese voice input and travel suggestions",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "npm run client",
+    "dev:full": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend-langgraph && python run.py",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "install-all": "npm install && cd client && npm install",
+    "render-build": "npm ci --prefix client && npm run build --prefix client",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "setup": "npm run install-all && echo 'Please configure your .env file with API keys'"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "chatbot",
+    "weather",
+    "ai",
+    "voice",
+    "japanese",
+    "travel"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-keywords": "^5.1.0",
+    "express-mongo-sanitize": "^2.2.0",
+    "hpp": "^0.2.3",
+    "validator": "^13.15.23",
+    "xss-clean": "^0.1.4"
+  }
+}
